@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#10151b">
+  <title>Aether Rune Profit Calculator</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/script.js" defer></script>
+</head>
+<body>
+  <main class="container">
+    <header class="page-header">
+      <div class="rune-icon" aria-hidden="true">ᚨ</div>
+      <h1>Aether Rune Profit Calculator</h1>
+      <p>Calculate your crafting profit per run and per hour.</p>
+    </header>
+
+    <section class="calculator" aria-labelledby="prices-title">
+      <h2 id="prices-title">Grand Exchange prices</h2>
+
+      <div class="price-grid">
+        <div class="field">
+          <label for="aether-price">Aether rune <span>Sale price per rune</span></label>
+          <div class="input-wrap"><span aria-hidden="true"></span><input id="aether-price" type="number" min="0" step="any" value="0"></div>
+        </div>
+        <div class="field">
+          <label for="soul-price">Soul rune <span>Cost per rune</span></label>
+          <div class="input-wrap"><span aria-hidden="true"></span><input id="soul-price" type="number" min="0" step="any" value="0"></div>
+        </div>
+        <div class="field">
+          <label for="extract-price">Scarred extract <span>Cost per extract</span></label>
+          <div class="input-wrap"><span aria-hidden="true"></span><input id="extract-price" type="number" min="0" step="any" value="0"></div>
+        </div>
+        <div class="field">
+          <label for="catalyst-price">Aether catalyst <span>Cost per catalyst</span></label>
+          <div class="input-wrap"><span aria-hidden="true"></span><input id="catalyst-price" type="number" min="0" step="any" value="0"></div>
+        </div>
+      </div>
+
+      <div class="field runs-field">
+        <label for="runs-per-hour">Runs per hour <span>Default: 80</span></label>
+        <div class="input-wrap"><span aria-hidden="true">#</span><input id="runs-per-hour" type="number" min="0" step="any" value="80"></div>
+      </div>
+
+      <div class="results" aria-live="polite" aria-atomic="true">
+        <article class="result-card">
+          <p class="result-label">Profit per run</p>
+          <output class="result-value" id="profit-per-run">0 gp</output>
+        </article>
+        <article class="result-card hourly-card">
+          <p class="result-label">Profit per hour</p>
+          <output class="result-value" id="profit-per-hour">0 gp/h</output>
+        </article>
+      </div>
+
+      <div class="breakdown">
+        <h3>Per-run breakdown</h3>
+        <div class="breakdown-row"><span>Aether rune revenue (after 2% GE tax)</span><strong id="aether-revenue">0 gp</strong></div>
+        <div class="breakdown-row"><span>Soul rune cost (62)</span><strong id="soul-cost">−0 gp</strong></div>
+        <div class="breakdown-row"><span>Scarred extract cost (62)</span><strong id="extract-cost">−0 gp</strong></div>
+        <div class="breakdown-row"><span>Aether catalyst cost (3,819.2)</span><strong id="catalyst-cost">−0 gp</strong></div>
+      </div>
+      <p class="formula-note">
+        Profit/run = (aether rune × 3,819.2 × 0.98) −
+        [(soul rune × 62) + (scarred extract × 62) + (aether catalyst × 3,819.2)].
+      </p>
+    </section>
+    <footer>Prices are entered manually. All values are in GP.</footer>
+  </main>
+</body>
+</html>

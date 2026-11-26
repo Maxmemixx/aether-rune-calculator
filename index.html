@@ -1,72 +1,148 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#10151b">
-  <title>Aether Rune Profit Calculator</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/script.js" defer></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TBC Arena Point Calculator</title>
+    <meta
+        name="TBC Arena Point Calulator"
+        content="Calculates arena points for 2v2, 3v3 and 5v5."
+    >
+
+    <link rel="stylesheet" href="css/style.css">
 </head>
+
 <body>
-  <main class="container">
-    <header class="page-header">
-      <div class="rune-icon" aria-hidden="true">ᚨ</div>
-      <h1>Aether Rune Profit Calculator</h1>
-      <p>Calculate your crafting profit per run and per hour.</p>
-    </header>
 
-    <section class="calculator" aria-labelledby="prices-title">
-      <h2 id="prices-title">Grand Exchange prices</h2>
+    <main class="container">
 
-      <div class="price-grid">
-        <div class="field">
-          <label for="aether-price">Aether rune <span>Sale price per rune</span></label>
-          <div class="input-wrap"><span aria-hidden="true"></span><input id="aether-price" type="number" min="0" step="any" value="0"></div>
-        </div>
-        <div class="field">
-          <label for="soul-price">Soul rune <span>Cost per rune</span></label>
-          <div class="input-wrap"><span aria-hidden="true"></span><input id="soul-price" type="number" min="0" step="any" value="0"></div>
-        </div>
-        <div class="field">
-          <label for="extract-price">Scarred extract <span>Cost per extract</span></label>
-          <div class="input-wrap"><span aria-hidden="true"></span><input id="extract-price" type="number" min="0" step="any" value="0"></div>
-        </div>
-        <div class="field">
-          <label for="catalyst-price">Aether catalyst <span>Cost per catalyst</span></label>
-          <div class="input-wrap"><span aria-hidden="true"></span><input id="catalyst-price" type="number" min="0" step="any" value="0"></div>
-        </div>
-      </div>
+        <header>
+            <h1>TBC Arena Point Calculator</h1>
+            <p>
+                Enter your rating in each bracket to see how many arena points you will receive.
+            </p>
+        </header>
 
-      <div class="field runs-field">
-        <label for="runs-per-hour">Runs per hour <span>Default: 80</span></label>
-        <div class="input-wrap"><span aria-hidden="true">#</span><input id="runs-per-hour" type="number" min="0" step="any" value="80"></div>
-      </div>
+        <section class="calculator">
 
-      <div class="results" aria-live="polite" aria-atomic="true">
-        <article class="result-card">
-          <p class="result-label">Profit per run</p>
-          <output class="result-value" id="profit-per-run">0 gp</output>
-        </article>
-        <article class="result-card hourly-card">
-          <p class="result-label">Profit per hour</p>
-          <output class="result-value" id="profit-per-hour">0 gp/h</output>
-        </article>
-      </div>
+            <div class="bracket" data-bracket="2v2">
 
-      <div class="breakdown">
-        <h3>Per-run breakdown</h3>
-        <div class="breakdown-row"><span>Aether rune revenue (after 2% GE tax)</span><strong id="aether-revenue">0 gp</strong></div>
-        <div class="breakdown-row"><span>Soul rune cost (62)</span><strong id="soul-cost">−0 gp</strong></div>
-        <div class="breakdown-row"><span>Scarred extract cost (62)</span><strong id="extract-cost">−0 gp</strong></div>
-        <div class="breakdown-row"><span>Aether catalyst cost (3,819.2)</span><strong id="catalyst-cost">−0 gp</strong></div>
-      </div>
-      <p class="formula-note">
-        Profit/run = (aether rune × 3,819.2 × 0.98) −
-        [(soul rune × 62) + (scarred extract × 62) + (aether catalyst × 3,819.2)].
-      </p>
-    </section>
-    <footer>Prices are entered manually. All values are in GP.</footer>
-  </main>
+                <div class="bracket-header">
+                    <h2>2v2</h2>
+                </div>
+
+                <input
+                    id="rating-2v2"
+                    type="number"
+                    min="0"
+                    placeholder="Enter rating"
+                >
+
+                <div class="bracket-result">
+                    <span>Arena points</span>
+                    <strong id="points-2v2">—</strong>
+                </div>
+
+            </div>
+
+
+            <div class="bracket" data-bracket="3v3">
+
+                <div class="bracket-header">
+                    <h2>3v3</h2>
+                </div>
+
+                <input
+                    id="rating-3v3"
+                    type="number"
+                    min="0"
+                    placeholder="Enter rating"
+                >
+
+                <div class="bracket-result">
+                    <span>Arena points</span>
+                    <strong id="points-3v3">—</strong>
+                </div>
+
+            </div>
+
+            <div class="bracket" data-bracket="5v5">
+
+                <div class="bracket-header">
+                    <h2>5v5</h2>
+                </div>
+
+                <input
+                    id="rating-5v5"
+                    type="number"
+                    min="0"
+                    placeholder="Enter rating"
+                >
+
+                <div class="bracket-result">
+                    <span>Arena points</span>
+                    <strong id="points-5v5">—</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="final-result">
+
+            <span class="result-label">
+                <b>The amount of arena points you will receive</b>
+            </span>
+
+            <div
+                class="final-points"
+                id="final-points"
+            >
+                <span class="placeholder">—</span>
+            </div>
+
+        </section>
+
+        <section class="info">
+
+            <h2>How it works</h2>
+
+            <p>
+                The calculator determines the base arena points from your
+                rating and then applies the appropriate multiplier for
+                each bracket. Your weekly arena points are determined by whichever
+                eligible bracket gives you the highest number of points.
+                The calculator is intended for The Burning Crusade Classic Anniversary servers.
+            </p>
+
+            <b>
+                Note: You must play at least 10 games in a bracket to be eligible for points from that bracket.
+            </b>
+
+            <div class="formula">
+                <strong>Base formula:</strong>
+                <br><br>
+                p = ((1651.94 − 475) /
+                (1 + 2,500,000 × 2.71828<sup>−0.009r</sup>) + 475) × 1.5
+            </div>
+
+            <ul>
+                <li>2v2: 76% of base points</li>
+                <li>3v3: 88% of base points</li>
+                <li>5v5: 100% of base points</li>
+            </ul>
+
+        </section>
+
+
+        <footer>
+            <p>Created by Maxmemixx</p>
+        </footer>
+
+    </main>
+
+    <script src="js/script.js"></script>
+
 </body>
 </html>

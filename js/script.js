@@ -1,110 +1,54 @@
-const BRACKETS = {
-    "2v2": 0.76,
-    "3v3": 0.88,
-    "5v5": 1.00
-};
+(() => {
+  const fields = {
+    aether: document.getElementById('aether-price'),
+    soul: document.getElementById('soul-price'),
+    extract: document.getElementById('extract-price'),
+    catalyst: document.getElementById('catalyst-price'),
+    runs: document.getElementById('runs-per-hour')
+  };
 
-/*
- * Calculates the base arena points from rating.
- * Formula: p = ((1651.94 - 475) / (1 + 2500000 * 2.71828^(-0.009r)) + 475) * 1.5
- */
-function calculateBasePoints(rating) {
-    return (
-        (
-            (1651.94 - 475) / (1 + 2500000 * Math.pow(2.71828, -0.009 * rating))
-        ) + 475 
-    ) * 1.5;
-}
+  const output = {
+    perRun: document.getElementById('profit-per-run'),
+    perHour: document.getElementById('profit-per-hour'),
+    revenue: document.getElementById('aether-revenue'),
+    soulCost: document.getElementById('soul-cost'),
+    extractCost: document.getElementById('extract-cost'),
+    catalystCost: document.getElementById('catalyst-cost')
+  };
 
-function calculateBracketPoints(rating, bracket) {
-    const basePoints = calculateBasePoints(rating);
-    return basePoints * BRACKETS[bracket];
-}
+  const number = input => Math.max(0, Number(input.value) || 0);
+  const format = value => Math.round(Math.abs(value)).toLocaleString('en-US');
+  const money = value => `${value < 0 ? '−' : ''}${format(value)} gp`;
 
-// Formats points as a whole number.
-function formatPoints(points) {
-    return Math.floor(points).toLocaleString();
-}
+  function calculate() {
 
-// Update all calculations and determines which bracket gives the most points.
-function updateCalculator() {
+    // Input taken from fields to plug into the calculation
+    const aetherPrice = number(fields.aether);
+    const soulPrice = number(fields.soul);
+    const extractPrice = number(fields.extract);
+    const catalystPrice = number(fields.catalyst);
+    const runsPerHour = number(fields.runs);
 
-    const results = [];
+    // Variables to calculate profit
+    const aetherRevenue = aetherPrice * 3819.2 * 0.98;
+    const soulCost = soulPrice * 62;
+    const extractCost = extractPrice * 62;
+    const catalystCost = catalystPrice * 3819.2;
 
-    for (const bracket of Object.keys(BRACKETS)) {
+    const profitPerRun = aetherRevenue - (soulCost + extractCost + catalystCost);
+    const profitPerHour = profitPerRun * runsPerHour;
 
-        const ratingInput =
-            document.getElementById(`rating-${bracket}`);
+    output.perRun.textContent = money(profitPerRun);
+    output.perHour.textContent = `${money(profitPerHour)}/h`;
+    output.perRun.classList.toggle('negative', profitPerRun < 0);
+    output.perHour.classList.toggle('negative', profitPerHour < 0);
 
-        const pointsElement =
-            document.getElementById(`points-${bracket}`);
+    output.revenue.textContent = money(aetherRevenue);
+    output.soulCost.textContent = `−${format(soulCost)} gp`;
+    output.extractCost.textContent = `−${format(extractCost)} gp`;
+    output.catalystCost.textContent = `−${format(catalystCost)} gp`;
+  }
 
-        const bracketElement =
-            document.querySelector(
-                `[data-bracket="${bracket}"]`
-            );
-
-
-        // Removes previous winner highlight.
-        bracketElement.classList.remove("best");
-
-        if (!ratingInput.value) {
-
-            pointsElement.textContent = "—";
-            continue;
-        }
-
-        const rating = Number(ratingInput.value);
-
-        // Ignores invalid ratings.
-        if (!Number.isFinite(rating) || rating < 0) {
-
-            pointsElement.textContent = "—";
-            continue;
-        }
-
-        const points = calculateBracketPoints(rating, bracket);
-
-        pointsElement.textContent = formatPoints(points);
-
-        results.push({
-            bracket,
-            points
-        });
-    }
-
-    const finalPointsElement = document.getElementById("final-points");
-
-    if (results.length === 0) {
-        finalPointsElement.innerHTML = '<span class="placeholder">—</span>';
-        return;
-    }
-
-    // Sorts from highest to lowest points.
-    results.sort((a, b) => b.points - a.points);
-
-    // Displays the highest number of points.
-    finalPointsElement.textContent = formatPoints(results[0].points);
-
-    // Highlights a bracket when the user has entered more than one rating.
-    if (results.length > 1) {
-
-        const best = results[0]; // The first result is the highest
-
-        const winningBracket = document.querySelector(`[data-bracket="${best.bracket}"]`);
-
-        winningBracket.classList.add("best");
-    }
-}
-
-// Recalculates whenever a rating changes.
-document.querySelectorAll("input").forEach(input => {
-
-    input.addEventListener(
-        "input",
-        updateCalculator
-    );
-
-});
-
-updateCalculator();
+  Object.values(fields).forEach(field => field.addEventListener('input', calculate));
+  calculate();
+})();

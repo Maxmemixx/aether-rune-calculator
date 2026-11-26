@@ -1,54 +1,90 @@
-(() => {
-  const fields = {
-    aether: document.getElementById('aether-price'),
-    soul: document.getElementById('soul-price'),
-    extract: document.getElementById('extract-price'),
-    catalyst: document.getElementById('catalyst-price'),
-    runs: document.getElementById('runs-per-hour')
-  };
+const OUTPUT_PER_RUN = 3819.2;
+const SOULS_PER_RUN = 62;
+const EXTRACTS_PER_RUN = 62;
+const CATALYSTS_PER_RUN = 3819.2;
+const GE_TAX = 0.02;
 
-  const output = {
-    perRun: document.getElementById('profit-per-run'),
-    perHour: document.getElementById('profit-per-hour'),
-    revenue: document.getElementById('aether-revenue'),
-    soulCost: document.getElementById('soul-cost'),
-    extractCost: document.getElementById('extract-cost'),
-    catalystCost: document.getElementById('catalyst-cost')
-  };
+const ids = [
+    "aether-price",
+    "soul-price",
+    "extract-price",
+    "catalyst-price",
+    "runs-hour",
+];
 
-  const number = input => Math.max(0, Number(input.value) || 0);
-  const format = value => Math.round(Math.abs(value)).toLocaleString('en-US');
-  const money = value => `${value < 0 ? '−' : ''}${format(value)} gp`;
+const get = (id) => Number(document.getElementById(id).value);
 
-  function calculate() {
+const money = (value) =>
+    Number.isFinite(value)
+        ? Math.round(value).toLocaleString("en-US") + " GP"
+        : "—";
 
-    // Input taken from fields to plug into the calculation
-    const aetherPrice = number(fields.aether);
-    const soulPrice = number(fields.soul);
-    const extractPrice = number(fields.extract);
-    const catalystPrice = number(fields.catalyst);
-    const runsPerHour = number(fields.runs);
+const set = (id, value) => {
+    document.getElementById(id).textContent = money(value);
+};
 
-    // Variables to calculate profit
-    const aetherRevenue = aetherPrice * 3819.2 * 0.98;
-    const soulCost = soulPrice * 62;
-    const extractCost = extractPrice * 62;
-    const catalystCost = catalystPrice * 3819.2;
+function updateCalculator() {
+    const prices = ids.map(get);
 
-    const profitPerRun = aetherRevenue - (soulCost + extractCost + catalystCost);
-    const profitPerHour = profitPerRun * runsPerHour;
+    if (prices.some((value) => !Number.isFinite(value) || value < 0)) {
+        return;
+    }
 
-    output.perRun.textContent = money(profitPerRun);
-    output.perHour.textContent = `${money(profitPerHour)}/h`;
-    output.perRun.classList.toggle('negative', profitPerRun < 0);
-    output.perHour.classList.toggle('negative', profitPerHour < 0);
+    const [
+        aetherPrice,
+        soulPrice,
+        extractPrice,
+        catalystPrice,
+        runsHour,
+    ] = prices;
 
-    output.revenue.textContent = money(aetherRevenue);
-    output.soulCost.textContent = `−${format(soulCost)} gp`;
-    output.extractCost.textContent = `−${format(extractCost)} gp`;
-    output.catalystCost.textContent = `−${format(catalystCost)} gp`;
-  }
+    // Revenue and GE tax
+    const gross = aetherPrice * OUTPUT_PER_RUN;
+    const tax = gross * GE_TAX;
+    const net = gross - tax;
 
-  Object.values(fields).forEach(field => field.addEventListener('input', calculate));
-  calculate();
-})();
+    // Resource costs per run
+    const soulCost = soulPrice * SOULS_PER_RUN;
+    const extractCost = extractPrice * EXTRACTS_PER_RUN;
+    const catalystCost = catalystPrice * CATALYSTS_PER_RUN;
+
+    const inputs = soulCost + extractCost + catalystCost;
+
+    // Profit calculations
+    const profit = net - inputs;
+    const hourlyProfit = profit * runsHour;
+
+    // Update the per-run breakdown
+    set("gross", gross);
+    set("tax", tax);
+    set("net", net);
+    set("soul-cost", soulCost);
+    set("extract-cost", extractCost);
+    set("catalyst-cost", catalystCost);
+    set("inputs", inputs);
+
+    // Update profit results
+    set("run-profit", profit);
+    set("hour-profit", hourlyProfit);
+
+    // Highlight negative profit
+    document
+        .getElementById("run-profit")
+        .classList.toggle("negative", profit < 0);
+
+    document
+        .getElementById("hour-profit")
+        .classList.toggle("negative", hourlyProfit < 0);
+
+    // Update hourly detail
+    document.getElementById("hour-detail").textContent =
+        `${runsHour.toLocaleString("en-US")} runs per hour`;
+}
+
+// Recalculate whenever an input changes
+ids.forEach((id) => {
+    document.getElementById(id).addEventListener("input", updateCalculator);
+});
+
+// Calculate initial values
+updateCalculator();

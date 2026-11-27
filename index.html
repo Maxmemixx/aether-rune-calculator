@@ -31,7 +31,8 @@
             <h2>Resource prices</h2>
 
             <p class="section-note">
-                Enter the price for each item.  
+                Enter the current Grand Exchange price in GP for one item.
+                Results update automatically.
             </p>
 
             <div class="price-grid">
@@ -39,6 +40,7 @@
                 <label class="field">
                     <span>
                         Aether rune
+                        <small>GP / rune</small>
                     </span>
 
                     <input
@@ -53,6 +55,7 @@
                 <label class="field">
                     <span>
                         Soul rune
+                        <small>GP / rune</small>
                     </span>
 
                     <input
@@ -67,20 +70,18 @@
                 <label class="field">
                     <span>
                         Scarred extract
+                        <small>Fixed price / extract</small>
                     </span>
 
-                    <input
-                        id="extract-price"
-                        type="number"
-                        min="0"
-                        step="any"
-                        value="0"
-                    >
+                    <div class="fixed-price">
+                        24,000 GP
+                    </div>
                 </label>
 
                 <label class="field">
                     <span>
                         Aether catalyst
+                        <small>GP / catalyst</small>
                     </span>
 
                     <input
@@ -127,6 +128,11 @@
                         62 soul runes · 62 scarred extracts ·
                         3,819.2 catalysts
                     </b>
+                </span>
+
+                <span>
+                    Scarred extract price
+                    <b>24,000 GP each · 1,488,000 GP per run</b>
                 </span>
             </div>
 
@@ -188,7 +194,7 @@
                 <div class="line">
                     <span>
                         Scarred extract cost
-                        <small>62 × price</small>
+                        <small>62 × 24,000 GP</small>
                     </span>
 
                     <b id="extract-cost">—</b>

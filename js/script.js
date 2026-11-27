@@ -1,24 +1,33 @@
+// Resource quantities per run
 const OUTPUT_PER_RUN = 3819.2;
 const SOULS_PER_RUN = 62;
 const EXTRACTS_PER_RUN = 62;
 const CATALYSTS_PER_RUN = 3819.2;
+
+// Fixed resource prices
+const EXTRACT_PRICE = 24000;
+
+// GE tax
 const GE_TAX = 0.02;
 
+// Editable input fields
 const ids = [
     "aether-price",
     "soul-price",
-    "extract-price",
     "catalyst-price",
     "runs-hour",
 ];
 
+// Read an input value
 const get = (id) => Number(document.getElementById(id).value);
 
+// Format GP values
 const money = (value) =>
     Number.isFinite(value)
         ? Math.round(value).toLocaleString("en-US") + " GP"
         : "—";
 
+// Update a displayed result
 const set = (id, value) => {
     document.getElementById(id).textContent = money(value);
 };
@@ -26,6 +35,7 @@ const set = (id, value) => {
 function updateCalculator() {
     const prices = ids.map(get);
 
+    // Prevent calculations with invalid values
     if (prices.some((value) => !Number.isFinite(value) || value < 0)) {
         return;
     }
@@ -33,7 +43,6 @@ function updateCalculator() {
     const [
         aetherPrice,
         soulPrice,
-        extractPrice,
         catalystPrice,
         runsHour,
     ] = prices;
@@ -45,9 +54,10 @@ function updateCalculator() {
 
     // Resource costs per run
     const soulCost = soulPrice * SOULS_PER_RUN;
-    const extractCost = extractPrice * EXTRACTS_PER_RUN;
+    const extractCost = EXTRACT_PRICE * EXTRACTS_PER_RUN;
     const catalystCost = catalystPrice * CATALYSTS_PER_RUN;
 
+    // Total input costs
     const inputs = soulCost + extractCost + catalystCost;
 
     // Profit calculations
@@ -81,9 +91,11 @@ function updateCalculator() {
         `${runsHour.toLocaleString("en-US")} runs per hour`;
 }
 
-// Recalculate whenever an input changes
+// Recalculate whenever an editable input changes
 ids.forEach((id) => {
-    document.getElementById(id).addEventListener("input", updateCalculator);
+    document
+        .getElementById(id)
+        .addEventListener("input", updateCalculator);
 });
 
 // Calculate initial values

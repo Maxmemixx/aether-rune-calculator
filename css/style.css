@@ -92,6 +92,20 @@ h2 {
     margin-top: 2px;
 }
 
+.fixed-price {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #414b3b;
+    border-radius: 8px;
+    background: #10140f;
+    color: #e7d58c;
+    font: inherit;
+    font-weight: 650;
+}
+
 input {
     width: 100%;
     border: 1px solid #414b3b;

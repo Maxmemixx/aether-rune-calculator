@@ -229,6 +229,68 @@ input:focus {
     margin: 20px 0 0;
 }
 
+/* Abyssal lantern toggle */
+.toggle-field {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    color: #d6d9ce;
+    font-weight: 650;
+    font-size: 0.92rem;
+    cursor: pointer;
+}
+
+.toggle-field small {
+    display: block;
+    font-weight: 400;
+    color: #90998b;
+    font-size: 0.78rem;
+    margin-top: 4px;
+}
+
+.toggle-field input[type="checkbox"] {
+    appearance: none;
+    width: 46px;
+    min-width: 46px;
+    height: 25px;
+    padding: 0;
+    margin: 0;
+    border: 1px solid #414b3b;
+    border-radius: 20px;
+    background: #10140f;
+    cursor: pointer;
+    position: relative;
+    transition: background 0.2s, border-color 0.2s;
+}
+
+.toggle-field input[type="checkbox"]::before {
+    content: "";
+    position: absolute;
+    width: 17px;
+    height: 17px;
+    left: 3px;
+    top: 3px;
+    border-radius: 50%;
+    background: #90998b;
+    transition: transform 0.2s, background 0.2s;
+}
+
+.toggle-field input[type="checkbox"]:checked {
+    background: #6e653b;
+    border-color: #b7a35e;
+}
+
+.toggle-field input[type="checkbox"]:checked::before {
+    transform: translateX(21px);
+    background: #e7d58c;
+}
+
+.toggle-field input[type="checkbox"]:focus-visible {
+    outline: 2px solid #b7a35e;
+    outline-offset: 3px;
+}
+
 @media (max-width: 600px) {
     .container {
         padding-top: 28px;

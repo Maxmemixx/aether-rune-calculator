@@ -111,10 +111,22 @@
                 >
             </label>
 
+            <label class="toggle-field">
+                <span>
+                    Abyssal lantern
+                    <small>+10% base rune output</small>
+                </span>
+
+                <input
+                    id="lantern-toggle"
+                    type="checkbox"
+                >
+            </label>
+
             <div class="assumptions">
                 <span>
                     Average output
-                    <b>3,819.2 aether runes / run</b>
+                    <b id="average-output">3,819.2 aether runes / run</b>
                 </span>
 
                 <span>
@@ -203,7 +215,7 @@
                 <div class="line">
                     <span>
                         Aether catalyst cost
-                        <small>3,819.2 × price</small>
+                        <small id="catalyst-quantity">3,819.2 × price</small>
                     </span>
 
                     <b id="catalyst-cost">—</b>

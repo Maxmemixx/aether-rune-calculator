@@ -1,16 +1,44 @@
+
+/* ========================================
+   RUNECrafting THEME
+   Gold, yellow and charcoal grey
+======================================== */
+
 * {
     box-sizing: border-box;
 }
 
 :root {
     color-scheme: dark;
+
+    --bg-main: #171717;
+    --bg-panel: #222222;
+    --bg-input: #191919;
+    --bg-highlight: #302c20;
+
+    --border: #48443a;
+    --border-gold: #71613a;
+
+    --gold: #d6b85c;
+    --gold-light: #f0d77f;
+    --gold-muted: #b6a16a;
+
+    --text-main: #e8e5dc;
+    --text-secondary: #aaa79e;
+    --text-muted: #817e75;
+
+    --danger: #e77e70;
 }
+
+/* ========================================
+   GENERAL
+======================================== */
 
 body {
     margin: 0;
     min-height: 100vh;
-    background: #10130f;
-    color: #e8e8dc;
+    background: var(--bg-main);
+    color: var(--text-main);
     font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
@@ -20,13 +48,17 @@ body {
     padding: 42px 0 36px;
 }
 
+/* ========================================
+   HEADER
+======================================== */
+
 header {
     text-align: center;
     margin-bottom: 28px;
 }
 
 .eyebrow {
-    color: #b5a66b;
+    color: var(--gold);
     font-size: 0.76rem;
     font-weight: 800;
     letter-spacing: 0.16em;
@@ -36,12 +68,12 @@ h1 {
     margin: 8px 0 10px;
     font-size: clamp(1.8rem, 5vw, 2.65rem);
     line-height: 1.1;
-    color: #f3e9c7;
+    color: var(--gold-light);
 }
 
 header p:last-child,
 .section-note {
-    color: #a8ad9d;
+    color: var(--text-secondary);
     line-height: 1.55;
 }
 
@@ -50,9 +82,13 @@ header p:last-child {
     max-width: 600px;
 }
 
+/* ========================================
+   PANELS
+======================================== */
+
 .panel {
-    background: #1a1f19;
-    border: 1px solid #343c2f;
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
     border-radius: 14px;
     padding: 22px;
     margin: 16px 0;
@@ -61,13 +97,17 @@ header p:last-child {
 h2 {
     font-size: 1.12rem;
     margin: 0 0 6px;
-    color: #e6dfc2;
+    color: var(--text-main);
 }
 
 .section-note {
     font-size: 0.9rem;
     margin: 0 0 18px;
 }
+
+/* ========================================
+   RESOURCE PRICE INPUTS
+======================================== */
 
 .price-grid {
     display: grid;
@@ -79,7 +119,7 @@ h2 {
     display: flex;
     flex-direction: column;
     gap: 8px;
-    color: #d6d9ce;
+    color: var(--text-main);
     font-weight: 650;
     font-size: 0.92rem;
 }
@@ -87,9 +127,26 @@ h2 {
 .field small {
     display: block;
     font-weight: 400;
-    color: #90998b;
+    color: var(--text-muted);
     font-size: 0.78rem;
     margin-top: 2px;
+}
+
+input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-input);
+    color: var(--text-main);
+    padding: 12px;
+    font: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 2px #d6b85c25;
 }
 
 .fixed-price {
@@ -98,29 +155,17 @@ h2 {
     min-height: 46px;
     width: 100%;
     padding: 12px;
-    border: 1px solid #414b3b;
+    border: 1px solid var(--border);
     border-radius: 8px;
-    background: #10140f;
-    color: #e7d58c;
+    background: var(--bg-input);
+    color: var(--text-main);
     font: inherit;
     font-weight: 650;
 }
 
-input {
-    width: 100%;
-    border: 1px solid #414b3b;
-    border-radius: 8px;
-    background: #10140f;
-    color: #f5f4e9;
-    padding: 12px;
-    font: inherit;
-    outline: none;
-}
-
-input:focus {
-    border-color: #b7a35e;
-    box-shadow: 0 0 0 2px #b7a35e22;
-}
+/* ========================================
+   SETTINGS
+======================================== */
 
 .settings {
     display: flex;
@@ -136,14 +181,18 @@ input:focus {
 .assumptions {
     display: grid;
     gap: 7px;
-    color: #aeb5a5;
+    color: var(--text-secondary);
     font-size: 0.82rem;
 }
 
 .assumptions b {
-    color: #d9ddcf;
+    color: var(--gold-muted);
     font-weight: 600;
 }
+
+/* ========================================
+   PROFIT RESULTS
+======================================== */
 
 .results {
     display: grid;
@@ -154,21 +203,25 @@ input:focus {
 
 .hero-result {
     padding: 22px;
-    border: 1px solid #6e653b;
+    border: 1px solid var(--border-gold);
     border-radius: 14px;
-    background: linear-gradient(135deg, #292b1b, #1a1f19);
+    background: linear-gradient(
+        135deg,
+        #302c20,
+        #242321
+    );
 }
 
 .hero-result span {
     display: block;
-    color: #c4bb8d;
+    color: var(--gold-muted);
     font-weight: 650;
     font-size: 0.9rem;
 }
 
 .hero-result strong {
     display: block;
-    color: #e7d58c;
+    color: var(--gold-light);
     font-size: clamp(1.8rem, 5vw, 2.6rem);
     line-height: 1.25;
     margin: 8px 0;
@@ -176,12 +229,17 @@ input:focus {
 }
 
 .hero-result small {
-    color: #a6ac9c;
+    color: var(--text-secondary);
 }
 
+/* Negative profit indicator */
 .negative {
-    color: #f08d7c !important;
+    color: var(--danger) !important;
 }
+
+/* ========================================
+   PROFIT BREAKDOWN
+======================================== */
 
 .breakdown {
     margin-top: 12px;
@@ -193,19 +251,19 @@ input:focus {
     align-items: baseline;
     gap: 16px;
     padding: 12px 0;
-    border-bottom: 1px solid #30372d;
-    color: #bfc5b7;
+    border-bottom: 1px solid #393832;
+    color: var(--text-secondary);
 }
 
 .line span small {
     display: block;
-    color: #7f897a;
+    color: var(--text-muted);
     font-size: 0.78rem;
     margin-top: 3px;
 }
 
 .line b {
-    color: #e8e9df;
+    color: var(--text-main);
     text-align: right;
     white-space: nowrap;
 }
@@ -214,28 +272,23 @@ input:focus {
     border-bottom: 0;
     padding-top: 16px;
     font-weight: 750;
-    color: #e4dfc8;
+    color: var(--gold-light);
 }
 
 .line.total b {
-    color: #e7d58c;
+    color: var(--gold-light);
 }
 
-.footnote {
-    color: #7f897a;
-    font-size: 0.82rem;
-    text-align: center;
-    line-height: 1.5;
-    margin: 20px 0 0;
-}
+/* ========================================
+   ABYSSAL LANTERN TOGGLE
+======================================== */
 
-/* Abyssal lantern toggle */
 .toggle-field {
     display: flex;
     align-items: center;
     justify-content: space-between;
     gap: 16px;
-    color: #d6d9ce;
+    color: var(--text-main);
     font-weight: 650;
     font-size: 0.92rem;
     cursor: pointer;
@@ -244,7 +297,7 @@ input:focus {
 .toggle-field small {
     display: block;
     font-weight: 400;
-    color: #90998b;
+    color: var(--text-muted);
     font-size: 0.78rem;
     margin-top: 4px;
 }
@@ -256,9 +309,9 @@ input:focus {
     height: 25px;
     padding: 0;
     margin: 0;
-    border: 1px solid #414b3b;
+    border: 1px solid var(--border);
     border-radius: 20px;
-    background: #10140f;
+    background: var(--bg-input);
     cursor: pointer;
     position: relative;
     transition: background 0.2s, border-color 0.2s;
@@ -272,24 +325,40 @@ input:focus {
     left: 3px;
     top: 3px;
     border-radius: 50%;
-    background: #90998b;
+    background: var(--text-muted);
     transition: transform 0.2s, background 0.2s;
 }
 
 .toggle-field input[type="checkbox"]:checked {
-    background: #6e653b;
-    border-color: #b7a35e;
+    background: #66552b;
+    border-color: var(--gold);
 }
 
 .toggle-field input[type="checkbox"]:checked::before {
     transform: translateX(21px);
-    background: #e7d58c;
+    background: var(--gold-light);
 }
 
 .toggle-field input[type="checkbox"]:focus-visible {
-    outline: 2px solid #b7a35e;
+    outline: 2px solid var(--gold);
     outline-offset: 3px;
 }
+
+/* ========================================
+   FOOTNOTE
+======================================== */
+
+.footnote {
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    text-align: center;
+    line-height: 1.5;
+    margin: 20px 0 0;
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
 
 @media (max-width: 600px) {
     .container {

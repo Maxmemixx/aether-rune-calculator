@@ -119,6 +119,10 @@ function updateCalculator() {
     // Update catalyst quantity
     document.getElementById("catalyst-quantity").textContent =
         `${catalystQuantity.toLocaleString("en-US")} × price`;
+
+    // Update catalyst quantity in assumptions
+    document.getElementById("assumption-catalysts").textContent =
+        catalystQuantity.toLocaleString("en-US");
 }
 
 // Recalculate whenever an editable input changes
